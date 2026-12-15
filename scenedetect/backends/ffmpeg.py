@@ -384,7 +384,8 @@ class VideoStream_ffmpeg(VideoStream):
         to the presentation time 0.  Returns 0 even if `frame_number` is 1."""
         if self._frame is None:
             return self.base_timecode
-        return FrameTimecode(self._frame_idx, self.vr.frame_rate)
+        # The iterator increments the decoded-frame count before yielding frame zero.
+        return self.base_timecode + (self._frame_idx - 1)
 
     @property
     def position_ms(self) -> float:
